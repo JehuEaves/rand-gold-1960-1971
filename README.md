@@ -1,8 +1,13 @@
 # Rand gold series, 1960–1971
 
+[![DOI](https://zenodo.org/badge/github/1491509194.svg)](https://doi.org/10.5281/zenodo.25061602)
+
 Annual series for South African gold mining, 1960–1971: labour per ounce, working costs per ton and per ounce, tons milled, grade, output and the gold price, with a page-level source for every figure. It extends the 1929–1937 series in the working paper "The Value of Gold and the Monetary Expression of Labour Time, 1929–1937" (called Paper 2 in these files).
 
-Archived version with DOI: to be added once the first release is archived on Zenodo.
+Archived on Zenodo:
+
+- This version (v1.0.0): https://doi.org/10.5281/zenodo.25061603
+- Latest version: https://doi.org/10.5281/zenodo.25061602
 
 ## Before you use the series
 
@@ -40,7 +45,7 @@ Details are in `LICENSE.md`.
 
 ## Citation
 
-Eaves, Jehu (2026). South African gold mining labour and cost series, 1960–1971. Zenodo. DOI to be added.
+Eaves, Jehu (2026). South African gold mining labour and cost series, 1960–1971. Zenodo. https://doi.org/10.5281/zenodo.25061603
 
 ## Sources
 
