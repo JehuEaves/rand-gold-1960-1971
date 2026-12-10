@@ -1,0 +1,218 @@
+RAND GOLD SERIES 1960-1971: ARITHMETIC CHECKS
+Revised 10 December 2026. All figures computed by the build script from the values in rand_gold_provenance.csv.
+Threshold for pass: absolute discrepancy below 1.0%.
+Populations: 'Republic' = all South African output; 'all members' = all Chamber of Mines members, including primarily uranium
+producers; 'primary producers' = Chamber members excluding primarily uranium producers (the basis of the Chamber's working costs from 1961).
+
+CHECK 1. IDENTITY: output = tons milled x grade / 20
+1a. Printed figures: printed yield x printed tonnage vs printed gold.
+    year  tons(000)  yield(oz/t)  yield x tons  printed gold  discrepancy  result
+    1960    71,259  0.2932           20,893       20,922    -0.14%    PASS  [all members; gold = printed]
+    1961    67,365  0.3253           21,914       22,016    -0.46%    PASS  [primary producers; gold = cost/cost-per-oz]
+    1962    70,805  0.3443           24,378       24,444    -0.27%    PASS  [primary producers; gold = cost/cost-per-oz]
+    1963    78,427  0.343            26,900       26,911    -0.04%    PASS  [all members; gold = printed]
+    1964    79,569  0.3595           28,605       28,604    +0.00%    PASS  [all members; gold = printed]
+    1965    80,027  0.376            30,090       30,102    -0.04%    PASS  [all members; gold = printed]
+    1966    78,250  0.3888           30,424       30,427    -0.01%    PASS  [all members; gold = printed]
+    1967    77,475  0.3868           29,967       29,971    -0.01%    PASS  [all members; gold = printed]
+    1968    78,795  0.3905           30,769       30,759    +0.03%    PASS  [all members; gold = printed]
+    1969    80,690  0.383            30,904       30,892    +0.04%    PASS  [all members; gold = printed]
+    1970    74,467  0.427            31,797       31,795    +0.01%    PASS  [all members; gold = printed]
+    1971    73,615  0.421            30,992       31,398    -1.29%    FAIL  [all members; gold = printed]
+    Note 1961-62: the printed yields exclude primarily uranium producers, and no gold figure on that basis is printed,
+    so the reference is total working cost / cost per ounce (rand). 1970-71 are in metric tons on both sides.
+    Note 1971 FAIL: the printed members' gold (31,398) is NOT used in the main CSV since the revision; see 1b.
+
+1b. Main CSV columns, all members: output_chamber_members_moz vs tons_milled_mt_all_members x grade_dwt_all_members / 20.
+    year   output  tons x grade/20  discrepancy  result  status
+    1960   20.922      20.893       -0.14%     PASS   independent (printed gold vs printed yield x tonnage)
+    1961   22.505      22.505       +0.00%     PASS   holds by construction (grade is computed from this gold figure)
+    1962   24.918      24.918       +0.00%     PASS   holds by construction (grade is computed from this gold figure)
+    1963   26.911      26.900       -0.04%     PASS   independent (printed gold vs printed yield x tonnage)
+    1964   28.604      28.605       +0.00%     PASS   independent (printed gold vs printed yield x tonnage)
+    1965   30.102      30.090       -0.04%     PASS   independent (printed gold vs printed yield x tonnage)
+    1966   30.427      30.424       -0.01%     PASS   independent (printed gold vs printed yield x tonnage)
+    1967   29.971      29.967       -0.01%     PASS   independent (printed gold vs printed yield x tonnage)
+    1968   30.759      30.769       +0.03%     PASS   independent (printed gold vs printed yield x tonnage)
+    1969   30.892      30.904       +0.04%     PASS   independent (printed gold vs printed yield x tonnage)
+    1970   31.795      31.797       +0.01%     PASS   independent (printed gold vs printed yield x tonnage)
+    1971   30.992      30.992       -0.00%     PASS   holds by construction (output is derived from yield x tonnage)
+    1971: which members' gold figure do the other printed numbers support?
+      Chamber tons milled 74,467 -> 73,615 thousand metric tons: -1.14%;  yield 0.427 -> 0.421 oz: -1.41%;  product: -2.53%
+      printed members' gold 31,795 -> 31,398: -1.25%;   derived 31,795 -> 30,992: -2.53%
+      BIS 42nd Annual Report p. 109: South African output -2.3%, from ore treated -1.1% and average gold content -1.3%
+      (BIS output for the whole country 32,146 -> 31,398 thousand oz: -2.33%; Minerals Yearbook Republic total: -2.41%)
+      members' share of Republic output: 1969 98.77%, 1970 98.85%, 1971 derived 98.74%, 1971 printed 100.03%
+      range of the derived figure from rounding of the printed yield (0.4205 to 0.4215): 30,955 to 31,029 thousand oz
+
+1c. Main CSV columns, primary producers: output_moz_primary_producers_derived (= tons x grade / 20, its definition)
+    vs ounces implied by printed working cost total / printed cost per ounce (both on the primary-producers basis).
+    year  tons x grade/20  cost total / cost per oz  discrepancy  result   currency; tons and grade source
+    1960      20.893            20.994           -0.48%     PASS   rand; Minerals Yearbook
+    1961      21.914            22.016           -0.46%     PASS   rand; Minerals Yearbook
+    1962      24.378            24.444           -0.27%     PASS   rand; Minerals Yearbook
+    1963      26.366            26.356           +0.04%     PASS   rand; Minerals Yearbook
+    1964      28.023            27.996           +0.10%     PASS   US$; BIS 38th AR p. 111 (rounded to 0.1m tons, 0.01 dwt)
+    1965      29.479            29.505           -0.09%     PASS   US$; BIS 38th AR p. 111 (rounded to 0.1m tons, 0.01 dwt)
+    1966      29.882            29.884           -0.01%     PASS   US$; BIS 38th AR p. 111 (rounded to 0.1m tons, 0.01 dwt)
+    1967      29.670            29.692           -0.08%     PASS   US$; BIS 38th AR p. 111 (rounded to 0.1m tons, 0.01 dwt)
+    1968-1971: primary-producer tonnage and grade are not printed in any source read, so the column is blank and 1c is NOT RUN.
+
+1d. Republic output vs all-members tons x grade / 20: the gap is non-member and unattributed output (coverage, not scored).
+    year  output_moz_republic_total  tons x grade/20  gap
+    1960        21.383             20.893       -2.29%
+    1961        22.942             22.505       -1.90%
+    1962        25.492             24.918       -2.25%
+    1963        27.432             26.900       -1.94%
+    1964        29.112             28.605       -1.74%
+    1965        30.554             30.090       -1.52%
+    1966        30.880             30.424       -1.48%
+    1967        30.533             29.967       -1.85%
+    1968        31.169             30.769       -1.28%
+    1969        31.276             30.904       -1.19%
+    1970        32.164             31.797       -1.14%
+    1971        31.389             30.992       -1.26%
+   RESULT CHECK 1: PASS for all 12 years on the main CSV columns (1b). 9 of the 12 are independent tests; 1961, 1962 and 1971 hold by construction.
+   The printed 1971 members' gold still FAILS (1a, -1.29%); it is flagged in the provenance file and not used.
+   1c PASS 1960-1967; NOT RUN 1968-1971.
+
+CHECK 2. SPLICE AT 1937
+No source that covers 1960-71 and was readable also gives 1937 employment, so the 1937 labour index cannot be recomputed.
+Wilson (1972), the Chamber annual reports and IMF Staff Papers (1968) Table 9 would do it; none was readable.
+What could be compared:
+  1937 output:      Paper 2 11.735m oz;  BIS 8th Annual Report (p. 38 per text layer): 11.733m oz;  discrepancy -0.02%  PASS
+  1937 tons milled: Paper 2 53.1m;       BIS 8th Annual Report p. 40 (page image): 51.1m (Transvaal, tons crushed);  discrepancy -3.77%  FLAG (>1%)
+  1937 grade:       Paper 2 4.3 dwt;     BIS 8th Annual Report p. 40 (page image): 4.46 dwt;  discrepancy +3.72%  FLAG (>1%)
+     (the two BIS figures imply 11.40m oz; Paper 2's imply 11.42m oz, so the differences offset)
+     The same BIS table agrees with Paper 2 for 1932 (35.2m tons), 1935 (44.6m vs 44.5m; 4.73 vs 4.7 dwt) and 1936 (48.6m).
+  1936 employment:  Paper 2 313,000 + 37,000 = 350,000;  LRS95 Chamber series 310,073 + 32,480 = 342,553;  discrepancy -2.13%
+  1936 labour index on LRS95 employment and Paper 2 output: 151.2  vs Paper 2's 154.5 (printed 154);  discrepancy -2.13%
+  1936 per-capita wage ratio in LRS95: 12.92  vs Paper 2's 11.2 for 1934 (LRS95 counts 32,480 Europeans in 1936; Paper 2 has 37,000)
+  Cost per ounce on a like-for-like construction (working cost per ton / (grade/20)), shillings:
+     1932: 19s 3d per ton / (6.47 dwt / 20) = 59.5s per oz   [BIS 8th Annual Report p. 40, Transvaal]
+     1933: 19s 5d per ton / (5.84 dwt / 20) = 66.5s per oz   [BIS 8th Annual Report p. 40, Transvaal]
+     1934: 19s 6d per ton / (5.15 dwt / 20) = 75.7s per oz   [BIS 8th Annual Report p. 40, Transvaal]
+     1935: 18s 11d per ton / (4.73 dwt / 20) = 80.0s per oz   [BIS 8th Annual Report p. 40, Transvaal]
+     1936: 18s 10d per ton / (4.57 dwt / 20) = 82.4s per oz   [BIS 8th Annual Report p. 40, Transvaal]
+     1937: 18s 11d per ton / (4.46 dwt / 20) = 84.8s per oz   [BIS 8th Annual Report p. 40, Transvaal]
+     Paper 2 has about 58.6s for 1932 (total cost / total output) and 80s for 1935; the 1935 figures agree.
+     The 1960-71 series starts at 158.0s per oz in 1960 (printed) on the Chamber's working-cost concept.
+  Unit warning: the BIS table's 'grade per mille' column (0.00990 for 6.47 dwt) corresponds to a ton of 2,240 lb.
+  1937 labour index (Paper 2: 146): NOT RECOMPUTED
+   RESULT CHECK 2: PARTIAL. Output agrees; tons and grade for 1937 disagree with BIS by about 4% in offsetting directions;
+   employment comparable only for 1936 (-2.1%). Splice discrepancy for the 1937 labour index is NOT ESTABLISHED.
+   The main CSV states this in the splice_flag column on every row; the 1929-37 and 1960-71 series are two series with a break.
+
+CHECK 3. WAGE BILL = EMPLOYMENT x PER-CAPITA WAGE   [all members]
+Requested years 1960 and 1968. No 1968 wage bill was found in any source read, so 1968 is NOT RUN.
+Run for the years where a source prints head-count, per-capita wage and wage bill (LRS95), using its printed whole-rand averages:
+  1960: whites 49,688 x R2,397 = R119,102k vs R119,087k (+0.01%);  blacks 387,577 x R143 = R55,424k vs R55,494k (-0.13%)  PASS
+  1965: whites 44,098 x R3,080 = R135,822k vs R135,805k (+0.01%);  blacks 375,329 x R176 = R66,058k vs R66,099k (-0.06%)  PASS
+  1970: whites 38,745 x R4,329 = R167,727k vs R167,744k (-0.01%);  blacks 378,101 x R208 = R78,645k vs R78,576k (+0.09%)  PASS
+  1971: whites 37,614 x R4,633 = R174,266k vs R174,270k (-0.00%);  blacks 379,171 x R221 = R83,797k vs R83,871k (-0.09%)  PASS
+  Cross-source: 1960 wage bills in LRS95 (R119,087k; R55,494k) equal those in Minerals Yearbook 1963 Vol. IV Table 6 exactly.  PASS
+  1970: Minerals Yearbook prints 38,845 whites, LRS95 prints 38,745; LRS95's own figure reproduces its wage bill; the MY head-count gives +0.25%.
+   RESULT CHECK 3: PASS for 1960, 1965, 1970, 1971; NOT RUN for 1968 (no wage-bill data).
+
+CHECK 4. COST PER OUNCE (reported) = COST PER TON / (GRADE / 20)   [all three on the primary-producers basis]
+Columns: working_cost_per_oz_*_reported_primary_producers, working_cost_per_ton_*_primary_producers, grade_dwt_primary_producers.
+    year  cost/ton  yield(oz/t)  implied cost/oz  printed cost/oz  discrepancy  result   currency; yield source
+    1960     4.65     0.2932          15.86          15.80      +0.38%    PASS   rand; Minerals Yearbook
+    1961     5.04     0.3253          15.49          15.45      +0.28%    PASS   rand; Minerals Yearbook
+    1962     5.18     0.3443          15.05          15.03      +0.10%    PASS   rand; Minerals Yearbook
+    1963     5.33     0.3580          14.89          14.91      -0.15%    PASS   rand; Minerals Yearbook
+    1964     7.69     0.3741          20.55          20.57      -0.08%    PASS   US$; BIS 38th AR p. 111 (independent)
+    1965     8.04     0.3884          20.70          20.69      +0.05%    PASS   US$; BIS 38th AR p. 111 (independent)
+    1966     8.43     0.3990          21.13          21.11      +0.09%    PASS   US$; BIS 38th AR p. 111 (independent)
+    1967     8.61     0.3951          21.79          21.81      -0.07%    PASS   US$; BIS 38th AR p. 111 (independent)
+    1968-1971: no cost per ounce is printed in any source read, so the reported column is blank and the check is NOT RUN.
+
+  4b. The derived column (working_cost_per_oz_*_derived_mixed_basis = printed cost per ton / printed ALL-MEMBERS yield).
+    It mixes two populations: the cost per ton is for primary producers, the yield is for all members (lower, because
+    it includes the low-gold ore of primarily uranium producers). Bias measured in every year where a printed figure exists:
+    year  derived US$/oz  printed US$/oz   bias    grade primary / grade all members - 1
+    1960       22.20          22.13    +0.3%    +0.0%   [no exclusion in 1960: same population]
+    1961       22.95          21.63    +6.1%    +5.7%
+    1962       22.05          21.05    +4.7%    +4.7%
+    1963       21.78          20.87    +4.4%    +4.4%
+    1964       21.39          20.57    +4.0%    +4.1%
+    1965       21.38          20.69    +3.3%    +3.3%
+    1966       21.68          21.11    +2.7%    +2.6%
+    1967       22.26          21.81    +2.1%    +2.1%
+    Bias on the 1964-67 overlap: +2.1% to +4.0%; over 1961-67: +2.1% to +6.1%, smaller every year.
+    The 1968-71 derived values are NOT adjusted for this bias.
+    Derived 1968-71 figures (US$ per oz) and the cross-checks found:
+      1968: derived 22.56
+      1969: derived 23.42
+      1970: derived 24.07
+      1971: derived 26.20
+      IMF Annual Report 1969: cost per ounce +3% in 1968 -> 21.81 x 1.03 = 22.46
+      BIS price received minus profit per ounce: 1968 22.1 (40th AR p. 109); 1969 23.1 (40th AR p. 109) or 23.0 (41st AR p. 123);
+        1970 23.6 (41st AR p. 123) or 23.8 (42nd AR p. 110); 1971 26.23 (42nd AR p. 110)
+      BIS 41st AR p. 123: average costs up nearly 3 per cent in 1970; derived cost per oz 1969 -> 1970: +2.8%
+      BIS 40th AR p. 109: small increase in costs per ton in 1969; Minerals Yearbook cost per ton 8.81 -> 8.97: +1.8%
+      BIS 42nd AR p. 110: cost per ton up about 7.5 per cent in 1971; Minerals Yearbook 10.28 -> 11.03: +7.3%
+   RESULT CHECK 4: PASS for 1960-1967 (reported column); NOT RUN for 1968-1971 (derived column, not printed).
+
+CHECK 5. LABOUR PER OUNCE INDEX BY BASIS   [new in the revision; reported, not scored]
+  A = labour_per_oz_index_republic_output_basis: all-members employment / Republic output (Paper 2's 1937 construction; splice column)
+  B = labour_per_oz_index_chamber_basis: all-members employment / all-members gold (one population; headline for movement)
+  C = labour_per_oz_index_members_employment_over_primary_producers_output: all-members employment / primary producers' output
+      (the ratio the fix task specified; two populations)
+  labour_per_oz_index_primary_producers (primary producers' employment / primary producers' output): NOT COMPUTABLE.
+      Employment is given for all Chamber members only. Evidence:
+      - Minerals Yearbook 1963 Vol. IV Table 6 marks the rows that exclude primarily uranium producers (footnote 8: yield, working costs);
+        the labour and wage rows are not marked, and its count of mines is footnoted as including the 5 primarily uranium producers.
+      - Minerals Yearbook 1967 Vol. IV Table 5 (1965-67) is headed 'by members of the ... Chamber of Mines'; its ore, gold and employment rows carry no exclusion.
+      - The tables that exclude primary uranium producers (1962 and 1967 Vol. I Table 15) have no employment row.
+      - 1960 -> 1961: persons at work 422,189 -> 433,476 (+2.7%); employees in service 437,265 -> 448,150 (+2.5%);
+        all-members ore milled 71,259 -> 73,143 (+2.6%); primary-producer ore milled 71,259 -> 67,365 (-5.5%).
+      No source read states the coverage of the employment rows in so many words; the above is how it was read.
+  Index base for all three: Paper 2's 1929 = 100 (19.9806 workers per 1,000 oz). See splice_flag.
+
+    year      A       B     B-A   B/A-1  |      C     C-A   C/A-1    C-B   C/B-1  | members' share of   primary producers' share
+                                         |                                        | Republic output     of members' gold
+    1960   102.3   104.6   +2.3   +2.2%  |  104.7   +2.4   +2.3%   +0.1   +0.1%  |      97.84%             99.86%
+    1961    97.8    99.7   +1.9   +1.9%  |  102.4   +4.6   +4.7%   +2.7   +2.7%  |      98.10%             97.37%
+    1962    86.7    88.7   +2.0   +2.3%  |   90.6   +4.0   +4.6%   +2.0   +2.2%  |      97.75%             97.83%
+    1963    78.2    79.7   +1.5   +1.9%  |   81.4   +3.2   +4.0%   +1.6   +2.1%  |      98.10%             97.98%
+    1964    73.4    74.7   +1.3   +1.8%  |   76.2   +2.8   +3.9%   +1.5   +2.1%  |      98.26%             97.97%
+    1965    68.7    69.7   +1.0   +1.5%  |   71.2   +2.5   +3.6%   +1.5   +2.1%  |      98.52%             97.93%
+    1966    67.1    68.1   +1.0   +1.5%  |   69.3   +2.2   +3.3%   +1.2   +1.8%  |      98.53%             98.21%
+    1967    66.3    67.5   +1.2   +1.9%  |   68.2   +1.9   +2.9%   +0.7   +1.0%  |      98.16%             98.99%
+    1968    65.6    66.5   +0.9   +1.3%  |  blank (primary-producer tonnage and grade not printed)  |      98.69%
+    1969    64.6    65.4   +0.8   +1.2%  |  blank (primary-producer tonnage and grade not printed)  |      98.77%
+    1970    64.9    65.6   +0.8   +1.2%  |  blank (primary-producer tonnage and grade not printed)  |      98.85%
+    1971    66.5    67.3   +0.9   +1.3%  |  blank (primary-producer tonnage and grade not printed)  |      98.74%  [1971 members' gold derived]
+    1960: primary producers and all members are the same mines; the 0.14% gap is gold from old tailings and clean-up, which the
+    printed yield leaves out (Minerals Yearbook 1963 Vol. IV Table 6, footnote 7). The same applies to the derived 1971 members' gold;
+    in 1963-70 printed gold and yield x tonnage differ by 0.04% or less.
+
+  Same indexes rebased to 1960 = 100 (movement only, no link to Paper 2):
+    year      A       B       C
+    1960   100.0   100.0   100.0
+    1961    95.5    95.3    97.7
+    1962    84.7    84.8    86.5
+    1963    76.4    76.2    77.7
+    1964    71.7    71.4    72.8
+    1965    67.1    66.7    68.0
+    1966    65.5    65.1    66.2
+    1967    64.7    64.5    65.1
+    1968    64.1    63.6   blank
+    1969    63.1    62.5   blank
+    1970    63.4    62.7   blank
+    1971    64.9    64.3   blank
+
+  Size of the composition term in A (B/A - 1 = Republic output / members' gold - 1): +1.2% to +2.3%; +2.2% in 1960, +1.3% in 1971.
+  Change 1960 -> 1971: A -35.1%;  B -35.7%.
+  Change 1960 -> 1967: A -35.3%;  B -35.5%;  C -34.9%.
+  C/B - 1 (employees of primarily uranium producers counted, their gold not): +0.1% in 1960 (no exclusion that year), +2.7% in 1961, +2.1% in 1964, +1.0% in 1967. C therefore has a definition break between 1960 and 1961.
+   RESULT CHECK 5: REPORTED. Differences shown above; B is the headline series, A the splice column, C is given for completeness.
+
+SUMMARY
+  Check 1 identity:        PASS all 12 years on the main CSV columns (9 independent; 1961, 1962, 1971 by construction);
+                           the printed 1971 members' gold fails and is flagged, not used
+  Check 2 1937 splice:     PARTIAL; labour-index splice discrepancy NOT established; two series with a break
+  Check 3 wage bill:       PASS 1960, 1965, 1970, 1971; NOT RUN 1968
+  Check 4 cost identity:   PASS 1960-1967 (reported column); NOT RUN 1968-1971; derived-method bias +2.1% to +4.0% on 1964-67
+  Check 5 labour by basis: REPORTED; primary-producers labour index not computable (employment printed for all members only)
