@@ -15,6 +15,12 @@ labour_per_oz_index_primary_producers was dropped from the main CSV (it cannot b
 computed; the blank_flag column and the method notes say why), and the file of BIS text
 statements was renamed. No value changed, and the provenance and checks output is
 byte-for-byte what it was.
+
+Documentation pass of 11 December 2026: seven note rows were added to the provenance
+file, one for each labour-per-ounce column of the main CSV. They say that the column
+measures an average and not the margin (method notes, 'The margin and the average').
+No value changed: the main CSV, the two BIS files and the checks file are byte-for-byte
+what they were, and the 408 existing provenance rows are unchanged.
 """
 import csv
 import io
@@ -796,11 +802,28 @@ for r in rows:
         D("per_capita_wage_ratio_actual", f"{r['per_capita_wage_ratio_actual']:.2f}", "ratio",
           "(European wage bill / Europeans in service) / (African wage bill / Africans in service)" + ("; LRS95 head-count 38,745 used with its own wage bill" if y == 1970 else ""))
 
+# Notes on the labour-per-ounce columns (documentation pass of 11 December 2026).
+# One row per column, with no year: these are statements about a series, not data points.
+MARGIN_NOTE = ("The series measures the average. The value of gold is set at the margin; the margin's labour per ounce is the old mines' "
+               "labour per ounce, and the old mines' employment is not in this deposit. See the method notes, 'The margin and the average.'")
+MARGIN_TAIL = "; the margin's labour per ounce is the old mines' labour per ounce, and the old mines' employment is not in this deposit"
+for _var, _what in (
+        ("workers_per_1000oz_chamber_basis", "average over all Chamber members"),
+        ("labour_per_oz_index_chamber_basis", "average over all Chamber members"),
+        ("workers_per_1000oz_republic_output_basis", "average: all Chamber members' employment over Republic output"),
+        ("labour_per_oz_index_republic_output_basis", "average: all Chamber members' employment over Republic output"),
+        ("wage_weighted_labour_per_oz_index_republic_output_basis", "average, wage-weighted: all Chamber members' employment over Republic output"),
+        ("wage_weighted_labour_per_oz_index_actual_ratio_republic_output_basis", "average, wage-weighted: all Chamber members' employment over Republic output"),
+        ("labour_per_oz_index_members_employment_over_primary_producers_output", "average: all Chamber members' employment over primary producers' output")):
+    prov.append({"variable": _var, "year": "", "value": "", "unit": "note on the whole series (no year)", "source_document": "NOTE in rand_gold build script",
+                 "page_or_table": "", "extraction_note": MARGIN_NOTE, "conflict_flag": "", "concept": _what + MARGIN_TAIL,
+                 "read_method": "note", "used_in_main_series": "note on the series, not a data point", "source_id": "note"})
+
 with open(OUT / "rand_gold_provenance.csv", "w", newline="", encoding="utf-8") as f:
     cols = ["variable", "year", "value", "unit", "source_document", "page_or_table", "extraction_note", "conflict_flag", "concept", "read_method", "used_in_main_series", "source_id"]
     w = csv.DictWriter(f, fieldnames=cols)
     w.writeheader()
-    for p in sorted(prov, key=lambda p: (str(p["variable"]), int(p["year"]), not str(p["used_in_main_series"]).startswith("yes"))):
+    for p in sorted(prov, key=lambda p: (str(p["variable"]), int(p["year"]) if str(p["year"]).strip() else 0, not str(p["used_in_main_series"]).startswith("yes"))):
         w.writerow(p)
 
 # BIS old/new mines table (38th Annual Report only; unchanged in the revision)

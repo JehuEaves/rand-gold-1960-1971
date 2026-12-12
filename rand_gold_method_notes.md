@@ -1,6 +1,6 @@
 # Rand gold series 1960–1971: method notes
 
-Revised 10 December 2026 (first built 9 December 2026). Nothing in the series is interpolated. A cell is blank where no source I could open gives the number, and the `blank_flag` column says why. Cells that are computed and could be mistaken for printed figures are listed in `derived_flag`.
+Revised 10 December 2026 (first built 9 December 2026). A documentation pass on 11 December 2026 added the section "The margin and the average"; no number changed. Nothing in the series is interpolated. A cell is blank where no source I could open gives the number, and the `blank_flag` column says why. Cells that are computed and could be mistaken for printed figures are listed in `derived_flag`.
 
 In these files "the brief" is the original specification for the series, and "the fix task" is the revision brief that followed the first build.
 
@@ -15,6 +15,7 @@ No input value was re-collected or changed. The main file was restructured.
 - Check 1 now tests the main columns. Check 5 (labour index by basis) is new.
 - Read for this revision: the BIS 39th–42nd Annual Reports, and the footnotes of four yearbook tables, to settle which mines each row covers. Page references for the BIS price and profit figures were corrected from the page images (the first read gave pages one or two too high).
 - Final presentation pass, 10 December 2026: the wholly blank column `labour_per_oz_index_primary_producers` was dropped from the main file, the file of BIS text statements was renamed, and the sections "What each main column measures" and "Extra columns" were restored to these notes. No value changed. The provenance and checks files were not touched.
+- Documentation pass, 11 December 2026: the section "The margin and the average" was added, with a pointer in "What each main column measures", a line under "Gaps" and an entry under "Still needs an archive or a library". Seven note rows were added to the provenance file, one for each labour-per-ounce column. No value changed. The main file, the two BIS files and the checks file are byte for byte what they were.
 
 ### Two things the fix task asked for that the sources do not allow
 
@@ -35,13 +36,13 @@ The table under "Population by series" gives the mines covered and the years for
 - **`output_moz_republic_total`**: gold output of the whole Republic, from the Minerals Yearbook world production table (latest edition read for each year).
 - **`tons_milled_mt_all_members`, `grade_dwt_all_members`**: ore milled and recovery grade for all Chamber members, including mines that were primarily uranium producers. This is the only tonnage and grade basis available for all twelve years without a break.
 - **`africans_employed_all_members`, `europeans_employed_all_members`**: average number of employees *in service* on gold mines that were members of the Chamber of Mines. Source labels vary: "Europeans/Africans" (1961–62), "Whites/Nonwhites" (1963–71), "whites/blacks" (1960).
-- **`workers_per_1000oz_republic_output_basis`, `labour_per_oz_index_republic_output_basis`**: that employment over Republic output, the construction Paper 2 used for 1937 (annual employment over Union output). The index base is Paper 2's 1929 value, 19.9806 workers per 1,000 oz. This is the splice column.
+- **`workers_per_1000oz_republic_output_basis`, `labour_per_oz_index_republic_output_basis`**: that employment over Republic output, the construction Paper 2 used for 1937 (annual employment over Union output). The index base is Paper 2's 1929 value, 19.9806 workers per 1,000 oz. This is the splice column. It is an average, not the margin: see "The margin and the average".
 - **`wage_weighted_labour_per_oz_index_republic_output_basis`**: the same ratio with Europeans weighted at 11.2, held constant; base 41.2718.
 - **`working_cost_total_gbp_primary_producers`, `working_cost_per_ton_s_primary_producers`**: the Chamber's working costs, which from 1961 exclude primarily uranium producers, converted to sterling.
 - **`working_cost_per_oz_s_reported_primary_producers`, `working_cost_per_oz_s_derived_mixed_basis`**: cost per ounce as printed (1960–67) and as derived (1968–71). See "Cost per ounce: reported and derived".
 - **`gold_price_london_gbp_per_oz`, `gold_price_usd_per_oz`**: London market annual average, in sterling and in dollars. **`official_price_usd_per_oz`**: US official price.
 - **`output_chamber_members_moz`**: gold produced by all Chamber members. The 1971 value is derived; see "The 1971 members' output".
-- **`workers_per_1000oz_chamber_basis`, `labour_per_oz_index_chamber_basis`**: all-members employment over all-members gold, on the same 1929 base. This is the headline labour series.
+- **`workers_per_1000oz_chamber_basis`, `labour_per_oz_index_chamber_basis`**: all-members employment over all-members gold, on the same 1929 base. This is the headline labour series. It measures the average over all Chamber members, not the margin: see "The margin and the average".
 
 `labour_per_oz_index_primary_producers` is intentionally absent from the main CSV. The fix task specified it as Chamber employment ÷ primary gold producers' output, but the sources print employment for all Chamber members only. In the Minerals Yearbook's Chamber tables (1963 Vol. IV pp. 1097–98, Table 6; 1967 Vol. IV p. 682, Table 5) the employment rows carry no uranium-producer exclusion, unlike the yield and working-cost rows of the 1963 table, which are footnoted "Excludes primarily uranium producers". The tables that do exclude primary uranium producers (Minerals Yearbook 1962 Vol. I p. 620, Table 15; 1967 Vol. I–II p. 544, Table 15) have no employment row. The arithmetic agrees: persons at work +2.7% in 1961, all-members ore milled +2.6%, primary-producer ore milled −5.5%. No source read states the coverage of the employment rows in so many words; this is how the footnotes and the arithmetic were read. The headline labour index is therefore `labour_per_oz_index_chamber_basis` (all-members employment ÷ all-members gold, one population in numerator and denominator). `labour_per_oz_index_members_employment_over_primary_producers_output` is given for completeness but mixes populations and has a definition break between 1960 and 1961.
 
@@ -49,6 +50,14 @@ The table under "Population by series" gives the mines covered and the years for
 - **`labour_per_oz_index_members_employment_over_primary_producers_output`**: all-members employment over primary producers' output, 1960–67. It is the ratio the fix task's formula produces; see the paragraph above.
 - **`derived_flag`, `blank_flag`, `splice_flag`**: which cells in the row are computed, why cells are blank, and the statement that the 1937 splice is not established.
 - **`source_ids`, `notes`**: the provenance codes for the row's sources, and remarks on the year.
+
+## The margin and the average
+
+The labour-per-ounce series in this deposit measure the average over all Chamber members. The value of gold is set at the margin — the least favourable condition in use — and the margin's labour per ounce is the old mines' labour per ounce (East Rand, Central Rand, 4.0–4.4 dwt). The average is not the regulator; the margin is.
+
+The old mines' employment is not in this deposit. The sources that might give it were not seen for this build: the Chamber's *Analysis of Working Results*, the Government Mining Engineer's reports and Wilson (1972) were not obtained (see "Sources"), and the Wits Historical Papers were not consulted. The margin's labour per ounce is therefore the missing measurement. The deposit's labour-per-ounce series are the average. Any statement about how the margin's labour per ounce moved in these years is an inference from the average and the old/new mines split, not a measurement. The companion paper ("The Dollar's Anchor: Gold, Fictitious Capital, and the Crisis of Bretton Woods, 1960–1971") states the same distinction: the labour-per-ounce series measure the average, the margin's labour per ounce is the old mines' labour per ounce, the old mines' employment is not in this deposit, and any statement about the margin's movement is an inference from the average and the old/new mines split, not a measurement.
+
+The old/new mines table (`rand_gold_old_new_mines_bis_1962_1967.csv`) gives the old mines' tonnage and grade, and the new mines' tonnage and grade. It does not give the old mines' employment. The table is the evidence for the margin's movement; the employment is the missing measurement.
 
 ## Extra columns
 
@@ -130,7 +139,7 @@ The extra columns (wage bills, at-work head-counts, realized price) are all memb
 | File | Contents |
 |---|---|
 | `rand_gold_1960_1971.csv` | One row per year. Main block (columns 1–28): the brief's columns renamed, the promoted like-for-like columns, the three flag columns, `source_ids`, `notes`. Extra columns follow. |
-| `rand_gold_provenance.csv` | One row per data point: source, page, how it was read, conflicts, and a `concept` column for cost rows. The codes in the main file's `source_ids` are this file's `source_id` values. |
+| `rand_gold_provenance.csv` | One row per data point: source, page, how it was read, conflicts, and a `concept` column for cost rows. The codes in the main file's `source_ids` are this file's `source_id` values. Seven further rows, with no year, are notes on the labour-per-ounce columns; their `concept` says what the column measures. |
 | `rand_gold_checks.txt` | The five checks, with discrepancies and pass/fail. |
 | `rand_gold_old_new_mines_bis_1962_1967.csv` | BIS table: old fields and new fields, 1962–67. |
 | `rand_gold_bis_text_statements_older_newer_mines_1968_1971.csv` | BIS running-text statements on older and newer mines, 1968–70, and the 1971 nil return. Not a continuation of the 1962–67 table. |
@@ -194,6 +203,7 @@ Smaller revisions and BIS output figures are in the provenance file.
 - Price received by producers, 1960–62: blank.
 - Employment split between producing and developing mines: not in any source read.
 - Individual-mine table: not obtained.
+- Old mines' employment, and with it the margin's labour per ounce: not in any source read. See "The margin and the average".
 
 ## Points where the brief did not match the sources
 
@@ -207,6 +217,7 @@ Smaller revisions and BIS output figures are in the provenance file.
 - Chamber of Mines Annual Reports 1960–71: employment and tonnage of primary producers, wage bills by race for the missing years, cost per ounce and cost totals for 1968–71, the producing/developing split, and the cost definition.
 - Chamber *Analysis of Working Results*: the individual-mine table, from which the old/new split for 1968–71 could be rebuilt.
 - Wilson (1972) appendices: annual earnings by race, and a 1937 figure on the same basis as the 1960s.
+- The old mines' employment (East Rand, Central Rand), 1960–67. With the old mines' gold, which the BIS table prints for 1962–67, it gives the margin's labour per ounce: the measurement that would turn an inference about the margin into a demonstration. Places to look: the Chamber's *Analysis of Working Results* (UNISA library, Minerals Council library); Wilson (1972), whose contents list an appendix on the size of gold mines in 1936 and 1969; the Government Mining Engineer's reports (South African National Archives, British Library); the Wits Historical Papers (individual mine records). None of these was seen for this build. Whether each gives employment mine by mine, and the library holdings named, are not confirmed.
 - A mine-level panel for 1964, 1966 and 1969–79, transcribed from Department of Mines statistics, is described at lwilsesamson.com/sa-apartheid-economy-data. I could not open its data files, and its own notes say part of it was machine-extracted and not page-checked.
 
 ## Use of MeasuringWorth data

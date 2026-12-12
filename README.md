@@ -6,7 +6,7 @@ Annual series for South African gold mining, 1960–1971: labour per ounce, work
 
 Archived on Zenodo:
 
-- This version (v1.0.0): https://doi.org/10.5281/zenodo.25061603
+- This version: v1.1.0. Its DOI is on its Zenodo record.
 - Latest version: https://doi.org/10.5281/zenodo.25061602
 
 ## Before you use the series
@@ -14,6 +14,7 @@ Archived on Zenodo:
 - The 1929–37 and 1960–71 labour series are not spliced. No 1937 employment figure on the 1960s basis was found, so treat them as two series with a marked break. Every row says so in `splice_flag`.
 - Nothing is interpolated. `blank_flag` says why a cell is empty, and `derived_flag` lists the cells that are computed, not printed in a source.
 - Each column names the mines it covers: the Republic total, all Chamber of Mines members, or primary gold producers. `rand_gold_method_notes.md` explains the three and says which labour series to use.
+- The labour-per-ounce columns measure an average, with all Chamber members' employment in the numerator. The value of gold is set at the margin; the margin's labour per ounce is the old mines' labour per ounce, and the old mines' employment is not in this deposit. See "The margin and the average" in `rand_gold_method_notes.md`.
 
 ## Files
 
@@ -21,7 +22,7 @@ Archived on Zenodo:
 |---|---|
 | `rand_gold_method_notes.md` | Definitions, units, currency, breaks and gaps. Start here. |
 | `rand_gold_1960_1971.csv` | The series, one row per year. |
-| `rand_gold_provenance.csv` | One row per data point: source, page, how it was read, conflicts. |
+| `rand_gold_provenance.csv` | One row per data point: source, page, how it was read, conflicts. Seven further rows are notes on the labour-per-ounce columns. |
 | `rand_gold_checks.txt` | Five arithmetic checks and their results. |
 | `rand_gold_old_new_mines_bis_1962_1967.csv` | BIS table of old and new mines, 1962–67. |
 | `rand_gold_bis_text_statements_older_newer_mines_1968_1971.csv` | BIS running-text statements on older and newer mines, 1968–71. Not a continuation of the 1962–67 table. |
@@ -45,7 +46,7 @@ Details are in `LICENSE.md`.
 
 ## Citation
 
-Eaves, Jehu (2026). South African gold mining labour and cost series, 1960–1971. Zenodo. https://doi.org/10.5281/zenodo.25061603
+Eaves, Jehu (2026). South African gold mining labour and cost series, 1960–1971 (v1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25061602
 
 ## Sources
 
