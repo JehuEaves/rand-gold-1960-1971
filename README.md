@@ -6,7 +6,7 @@ Annual series for South African gold mining, 1960–1971: labour per ounce, work
 
 Archived on Zenodo:
 
-- This version: v1.1.0. Its DOI is on its Zenodo record.
+- This version (v1.1.0): https://doi.org/10.5281/zenodo.25138782
 - Latest version: https://doi.org/10.5281/zenodo.25061602
 
 ## Before you use the series
@@ -46,7 +46,7 @@ Details are in `LICENSE.md`.
 
 ## Citation
 
-Eaves, Jehu (2026). South African gold mining labour and cost series, 1960–1971 (v1.1.0). Zenodo. https://doi.org/10.5281/zenodo.25061602
+Eaves, Jehu (2026). South African gold mining labour and cost series, 1960–1971. Zenodo. https://doi.org/10.5281/zenodo.25138782
 
 ## Sources
 
